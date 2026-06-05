@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cek Pesanan – TopUpZone</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-logo" href="homepage.html">Red<span>Zone</span></a>
+  <div class="navbar-right">
+    <a class="navbar-link" href="homepage.html">Game</a>
+    <a class="navbar-link" href="status.html">Cek Pesanan</a>
+    <a class="navbar-link" href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<main class="page">
+  <h1 class="page-title">Cek Status Pesanan</h1>
+  <p class="page-sub">Pantau status top up kamu di sini. Pesanan akan diselesaikan oleh admin setelah pembayaran dikonfirmasi.</p>
+
+  <!-- LOOKUP -->
+  <div class="lookup-bar">
+    <input type="text" id="lookupInput" placeholder="Masukkan ID Pesanan, mis: RZ-20260605-AB12" />
+    <button class="btn-buy" style="width:auto; padding:11px 22px;" onclick="doLookup()">Cari</button>
+  </div>
+
+  <div id="orderArea"></div>
+</main>
+
+<script>
+const STATUS_META = {
+  waiting_admin: { label: 'Menunggu Konfirmasi Admin', cls: 'st-wait',  icon: '⏳' },
+  processing:    { label: 'Sedang Diproses',           cls: 'st-proc',  icon: '🔄' },
+  done:          { label: 'Pesanan Selesai',            cls: 'st-done',  icon: '✅' },
+};
+
+function fmt(n) { return 'IDR ' + Number(n).toLocaleString('id-ID'); }
+
+function getOrders() {
+  return JSON.parse(localStorage.getItem('orders') || '[]');
+}
+
+function orderCard(o, big) {
+  const meta = STATUS_META[o.status] || STATUS_META.waiting_admin;
+  const idText = o.zone ? `${o.userId} (${o.zone})` : o.userId;
+  const spinner = o.status !== 'done'
+    ? `<div class="status-progress"><div class="bar"><span></span></div>
+         <div class="progress-steps">
+           <span class="${o.status==='waiting_admin'||o.status==='processing'||o.status==='done'?'on':''}">Dibayar</span>
+           <span class="${o.status==='processing'||o.status==='done'?'on':''}">Diproses Admin</span>
+           <span class="${o.status==='done'?'on':''}">Selesai</span>
+         </div></div>`
+    : `<div class="status-progress"><div class="bar done"><span></span></div>
+         <div class="progress-steps"><span class="on">Dibayar</span><span class="on">Diproses Admin</span><span class="on">Selesai</span></div></div>`;
+
+  return `
+    <div class="order-card ${big ? 'order-card-big' : ''}">
+      <div class="order-top">
+        <div>
+          <div class="order-id">${o.id}</div>
+          <div class="order-game">${o.game}</div>
+        </div>
+        <span class="status-badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+      </div>
+      ${spinner}
+      <div class="order-detail">
+        <div class="d-row"><span>Item</span><b>${o.item}</b></div>
+        <div class="d-row"><span>ID Pengguna</span><b>${idText}</b></div>
+        <div class="d-row"><span>Pembayaran</span><b>${o.paymentMethod}</b></div>
+        <div class="d-row"><span>Total</span><b style="color:var(--accent-ft, #e8a020)">${fmt(o.price)}</b></div>
+      </div>
+      <div class="order-note">${o.status === 'done'
+        ? '🎉 Pesanan selesai. Item sudah dikirim ke akun game kamu.'
+        : '⏳ Pembayaran diterima. Admin sedang memverifikasi & memproses pesananmu. Halaman ini akan otomatis diperbarui.'}</div>
+    </div>`;
+}
+
+let viewMode = 'list';
+let viewId = null;
+
+function render() {
+  const area = document.getElementById('orderArea');
+  const orders = getOrders();
+
+  if (viewMode === 'single' && viewId) {
+    const o = orders.find(x => x.id === viewId);
+    if (o) { area.innerHTML = orderCard(o, true); return; }
+    area.innerHTML = `<div class="empty-box">Pesanan dengan ID <b>${viewId}</b> tidak ditemukan.</div>`;
+    return;
+  }
+
+  if (!orders.length) {
+    area.innerHTML = `<div class="empty-box">Belum ada pesanan. <a href="homepage.html" style="color:var(--accent-hz)">Mulai top up sekarang →</a></div>`;
+    return;
+  }
+  area.innerHTML = `<div class="section-title-row">Riwayat Pesanan (${orders.length})</div>` +
+    orders.map(o => orderCard(o, false)).join('');
+}
+
+function doLookup() {
+  const v = document.getElementById('lookupInput').value.trim();
+  if (!v) { viewMode = 'list'; viewId = null; }
+  else { viewMode = 'single'; viewId = v; }
+  render();
+}
+
+// init: jika ada ?id=, tampilkan pesanan tunggal
+const params = new URLSearchParams(window.location.search);
+const qid = params.get('id');
+if (qid) {
+  viewMode = 'single';
+  viewId = qid;
+  document.getElementById('lookupInput').value = qid;
+}
+
+render();
+// auto-refresh agar perubahan status oleh admin langsung terlihat
+setInterval(render, 2000);
+</script>
+</body>
+</html>

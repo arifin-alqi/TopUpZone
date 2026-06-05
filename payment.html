@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pembayaran QRIS – TopUpZone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-logo" href="homepage.html">Red<span>Zone</span></a>
+  <div class="navbar-right">
+    <a class="navbar-link" href="homepage.html">Game</a>
+    <a class="navbar-link" href="status.html">Cek Pesanan</a>
+    <a class="navbar-link" href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<main class="page">
+  <button class="back-btn" onclick="backToForm()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    Kembali
+  </button>
+
+  <div class="card">
+
+    <!-- QR PAYMENT -->
+    <div class="qr-section">
+      <div class="qr-label">Scan QRIS untuk membayar</div>
+
+      <div class="qr-box">
+        <img class="qr-canvas" src="QRcode.jpeg" alt="QRIS payment code" />
+        <div class="qr-gopay-badge" style="background:#d4232a;">QRIS</div>
+      </div>
+
+      <p class="qr-instruction">Scan kode QRIS ini dari aplikasi e-wallet (GoPay, OVO, DANA, ShopeePay) atau mobile banking apa pun untuk membayar.</p>
+
+      <div class="amount-label">Jumlah total</div>
+      <div class="amount-value"><span class="currency">IDR</span><span id="displayAmount">0</span></div>
+
+      <div class="countdown" id="countdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+        Selesaikan pembayaran dalam <span id="timer" style="margin-left:4px">14:59</span>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="summary">
+      <div class="summary-row">
+        <span class="label">Game</span>
+        <span class="value" id="summaryGame">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Item</span>
+        <span class="value" id="itemName">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">ID Pengguna</span>
+        <span class="value" id="userName">-</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Metode pembayaran</span>
+        <span class="value" id="payMethodSummary">QRIS</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Total</span>
+        <span class="value highlight" id="itemPrice">IDR 0</span>
+      </div>
+    </div>
+
+    <!-- BILLING INFO -->
+    <div class="billing">
+      <div class="billing-title">Kontak (untuk konfirmasi)</div>
+      <div class="input-group">
+        <input type="tel" id="phoneInput" placeholder="Nomor WhatsApp (opsional)" maxlength="15" />
+      </div>
+      <div class="input-hint">Admin dapat menghubungi nomor ini jika pesanan butuh konfirmasi.</div>
+    </div>
+
+    <!-- PAY BAR -->
+    <div class="pay-bar">
+      <div class="pay-total-row">
+        <span class="pay-total-label">Total Pembayaran</span>
+        <span class="pay-total-amount" id="totalAmount">IDR 0</span>
+      </div>
+      <button class="pay-btn" onclick="handlePaid()">SAYA SUDAH BAYAR</button>
+      <div class="input-hint" style="text-align:center; margin-top:10px;">
+        Tekan tombol di atas setelah kamu menyelesaikan pembayaran QRIS.
+      </div>
+    </div>
+
+  </div><!-- /card -->
+</main>
+
+<script>
+let orderData = null;
+
+function fmt(n) { return 'IDR ' + n.toLocaleString('id-ID'); }
+
+function loadOrderData() {
+  const data = localStorage.getItem('orderData');
+  if (!data) {
+    window.location.href = 'homepage.html';
+    return;
+  }
+  orderData = JSON.parse(data);
+
+  const idText = orderData.zone
+    ? orderData.userId + ' (' + orderData.zone + ')'
+    : orderData.userId;
+
+  document.getElementById('summaryGame').textContent = orderData.game.name;
+  document.getElementById('itemName').textContent = orderData.item;
+  document.getElementById('userName').textContent = idText;
+  document.getElementById('itemPrice').textContent = fmt(orderData.price);
+  document.getElementById('displayAmount').textContent = orderData.price.toLocaleString('id-ID');
+  document.getElementById('totalAmount').textContent = fmt(orderData.price);
+}
+
+function genOrderId() {
+  const d = new Date();
+  const ymd = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return 'RZ-' + ymd + '-' + rand;
+}
+
+function handlePaid() {
+  if (!orderData) return;
+
+  const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  const id = genOrderId();
+
+  const order = {
+    id: id,
+    gameId: orderData.gameId,
+    game: orderData.game.name,
+    userId: orderData.userId,
+    zone: orderData.zone || '',
+    item: orderData.item,
+    price: orderData.price,
+    paymentMethod: 'QRIS',
+    phone: document.getElementById('phoneInput').value.trim(),
+    email: orderData.email || '',
+    status: 'waiting_admin', // menunggu konfirmasi admin
+    createdAt: new Date().toISOString(),
+    paidAt: new Date().toISOString(),
+    completedAt: null,
+  };
+
+  orders.unshift(order);
+  localStorage.setItem('orders', JSON.stringify(orders));
+  localStorage.setItem('lastOrderId', id);
+  localStorage.removeItem('orderData');
+
+  window.location.href = 'status.html?id=' + encodeURIComponent(id);
+}
+
+function backToForm() { window.location.href = 'formtopup.html'; }
+
+// ── COUNTDOWN TIMER ──
+let seconds = 14 * 60 + 59;
+function tick() {
+  if (seconds <= 0) {
+    document.getElementById('countdown').style.color = 'var(--danger)';
+    document.getElementById('countdown').style.borderColor = 'rgba(224,82,82,.3)';
+    document.getElementById('timer').textContent = 'Waktu habis';
+    return;
+  }
+  seconds--;
+  const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `${m}:${s}`;
+  setTimeout(tick, 1000);
+}
+
+// init
+loadOrderData();
+tick();
+</script>
+</body>
+</html>
