@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ulasan Pelanggan - TopUpZone</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="lang">
+      <span class="flag">ID</span>
+      <span>Indonesia</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <div class="lang-btns">
+      <span class="active">ID</span>
+      <span class="inactive">EN</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="logo" href="homepage.html">TopUpZone</a>
+    <div class="nav-links">
+      <a href="homepage.html">Game</a>
+      <a href="status.html">Cek Pesanan</a>
+      <a href="ulasan.html" class="active">Ulasan</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main reviews-page">
+  <section class="reviews-hero">
+    <div>
+      <div class="eyebrow">Ulasan pelanggan</div>
+      <h1>Pengalaman top up dari pemain TopUpZone</h1>
+      <p>Lihat kesan pelanggan setelah membeli diamond, UC, dan item game digital melalui TopUpZone.</p>
+    </div>
+    <div class="rating-summary">
+      <span class="rating-score">4.9</span>
+      <div class="rating-stars" aria-label="Rating 4.9 dari 5">★★★★★</div>
+      <span class="rating-count" id="ratingCount">Berdasarkan 128 ulasan</span>
+    </div>
+  </section>
+
+  <section class="review-stats" aria-label="Ringkasan layanan">
+    <div class="review-stat">
+      <strong>98%</strong>
+      <span>Pesanan selesai</span>
+    </div>
+    <div class="review-stat">
+      <strong>&lt; 10 menit</strong>
+      <span>Rata-rata proses</span>
+    </div>
+    <div class="review-stat">
+      <strong>24/7</strong>
+      <span>Dukungan pelanggan</span>
+    </div>
+  </section>
+
+  <section class="reviews-layout">
+    <div class="reviews-list" id="reviewsList"></div>
+
+    <aside class="review-form-card">
+      <h2>Tulis Ulasan</h2>
+      <p>Bagikan pengalamanmu agar pelanggan lain lebih yakin sebelum top up.</p>
+
+      <label for="reviewName">Nama</label>
+      <input type="text" id="reviewName" placeholder="Nama kamu" />
+
+      <label for="reviewGame">Game</label>
+      <select id="reviewGame">
+        <option>Mobile Legends</option>
+        <option>PUBG Mobile</option>
+        <option>Free Fire</option>
+        <option>Lainnya</option>
+      </select>
+
+      <label for="reviewRating">Rating</label>
+      <select id="reviewRating">
+        <option value="5">5 - Sangat puas</option>
+        <option value="4">4 - Puas</option>
+        <option value="3">3 - Cukup</option>
+      </select>
+
+      <label for="reviewText">Ulasan</label>
+      <textarea id="reviewText" rows="5" placeholder="Ceritakan pengalaman top up kamu"></textarea>
+
+      <button class="btn-hero review-submit" onclick="addReview()">Kirim Ulasan</button>
+      <div class="review-message" id="reviewMessage"></div>
+    </aside>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">TopUpZone</div>
+      <p>TopUpZone merupakan penyedia layanan pembayaran untuk game online dan produk digital dengan proses cepat, aman, dan mudah digunakan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produk dan Layanan</h4>
+      <ul>
+        <li><a href="homepage.html">Game</a></li>
+        <li><a href="homepage.html#popular">Top Up Support</a></li>
+        <li><a href="status.html">Cek Pesanan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informasi dan Dukungan</h4>
+      <ul>
+        <li><a href="ulasan.html">Ulasan Pelanggan</a></li>
+        <li><a href="status.html">Riwayat Pesanan</a></li>
+        <li><a href="homepage.html">Mulai Top Up</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Korporat dan Kemitraan</h4>
+      <ul>
+        <li><a href="#">Tentang TopUpZone</a></li>
+        <li><a href="#">Program Kemitraan</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top:1px solid var(--border);">
+    <div style="max-width:1280px;margin:0 auto;padding:16px 20px;">
+      <p class="footer-legal">
+        Direktorat Jenderal Perlindungan Konsumen dan Tertib Niaga Kementerian Perdagangan Republik Indonesia<br>
+        WhatsApp: 0823-4567-7890<br>
+        Untuk penyampaian saran, keluhan maupun pengaduan, konsumen dapat menghubungi: +62 823-4567-7890
+      </p>
+    </div>
+    <div class="footer-copy">
+      <span>2026 TopUpZone. Semua Hak Cipta</span>
+      <div class="links">
+        <a href="#">Website Terms and Conditions</a>
+        <a href="#">User Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-lang">
+        Indonesia
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const defaultReviews = [
+  {
+    name: 'Rafi',
+    game: 'Mobile Legends',
+    rating: 5,
+    text: 'Diamond masuk cepat dan adminnya responsif. Cocok buat top up mendadak sebelum push rank.',
+    date: '6 Juni 2026'
+  },
+  {
+    name: 'Nadia',
+    game: 'PUBG Mobile',
+    rating: 5,
+    text: 'Pembayaran QRIS gampang banget. Setelah bayar tinggal cek status pesanan, prosesnya jelas.',
+    date: '5 Juni 2026'
+  },
+  {
+    name: 'Dimas',
+    game: 'Free Fire',
+    rating: 4,
+    text: 'Harga oke dan tampilan web mudah dipakai. Semoga pilihan game pending segera ditambah.',
+    date: '4 Juni 2026'
+  }
+];
+
+function getReviews() {
+  try {
+    return JSON.parse(localStorage.getItem('reviews') || 'null') || defaultReviews;
+  } catch (error) {
+    return defaultReviews;
+  }
+}
+
+function saveReviews(reviews) {
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  }[char]));
+}
+
+function stars(rating) {
+  const full = '★★★★★'.slice(0, rating);
+  const empty = '☆☆☆☆☆'.slice(0, 5 - rating);
+  return full + empty;
+}
+
+function renderReviews() {
+  const reviews = getReviews();
+  const list = document.getElementById('reviewsList');
+  list.innerHTML = reviews.map(review => `
+    <article class="review-card">
+      <div class="review-card-head">
+        <div>
+          <h3>${escapeHTML(review.name)}</h3>
+          <span>${escapeHTML(review.game)} • ${escapeHTML(review.date)}</span>
+        </div>
+        <div class="review-stars" aria-label="Rating ${escapeHTML(review.rating)} dari 5">${stars(Number(review.rating))}</div>
+      </div>
+      <p>${escapeHTML(review.text)}</p>
+    </article>
+  `).join('');
+  document.getElementById('ratingCount').textContent = `Berdasarkan ${125 + reviews.length} ulasan`;
+}
+
+function addReview() {
+  const name = document.getElementById('reviewName').value.trim();
+  const game = document.getElementById('reviewGame').value;
+  const rating = Number(document.getElementById('reviewRating').value);
+  const text = document.getElementById('reviewText').value.trim();
+  const message = document.getElementById('reviewMessage');
+
+  if (!name || !text) {
+    message.textContent = 'Nama dan ulasan wajib diisi.';
+    message.className = 'review-message error';
+    return;
+  }
+
+  const date = new Date().toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  const reviews = [{ name, game, rating, text, date }, ...getReviews()];
+  saveReviews(reviews);
+  renderReviews();
+
+  document.getElementById('reviewName').value = '';
+  document.getElementById('reviewText').value = '';
+  message.textContent = 'Terima kasih, ulasanmu berhasil ditambahkan.';
+  message.className = 'review-message success';
+}
+
+renderReviews();
+</script>
+</body>
+</html>

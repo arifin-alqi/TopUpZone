@@ -49,7 +49,7 @@ img { display: block; }
 }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: sans-serif;
   background: var(--bg-deep);
   color: var(--text-1);
   min-height: 100vh;
@@ -69,7 +69,7 @@ body {
   z-index: 100;
 }
 .navbar-logo {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-weight: 700;
   font-size: 22px;
   color: var(--accent);
@@ -161,7 +161,7 @@ body {
   background: #00aed9;
   border-radius: 8px;
   padding: 4px 10px;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-weight: 700;
   font-size: 13px;
   color: #fff;
@@ -183,7 +183,7 @@ body {
   margin-bottom: 6px;
 }
 .amount-value {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-size: 40px;
   font-weight: 700;
   color: var(--text-1);
@@ -232,7 +232,7 @@ body {
   border-top: 1px solid var(--border);
 }
 .billing-title {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--text-1);
@@ -251,7 +251,7 @@ body {
   border-radius: 10px;
   padding: 14px 16px;
   color: var(--text-1);
-  font-family: 'Nunito', sans-serif;
+  font-family: sans-serif;
   font-size: 14px;
   outline: none;
   transition: border-color .2s;
@@ -270,7 +270,7 @@ body {
   border-top: 1px solid var(--border);
 }
 .method-title {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: var(--text-1);
@@ -294,7 +294,7 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all .2s;
-  font-family: 'Nunito', sans-serif;
+  font-family: sans-serif;
 }
 .method-tab.active,
 .method-tab:hover {
@@ -335,14 +335,14 @@ body {
   letter-spacing: .5px;
   flex-shrink: 0;
 }
-.icon-gopay  { background: #00aed9; color: #fff; font-family:'Rajdhani',sans-serif; font-size:11px; }
-.icon-ovo    { background: #4c3496; color: #fff; font-family:'Rajdhani',sans-serif; }
-.icon-dana   { background: #108fe4; color: #fff; font-family:'Rajdhani',sans-serif; }
-.icon-bca    { background: #005baa; color: #fff; font-family:'Rajdhani',sans-serif; }
-.icon-bni    { background: #f77f00; color: #fff; font-family:'Rajdhani',sans-serif; }
-.icon-mandiri{ background: #003399; color: #ffd700; font-family:'Rajdhani',sans-serif; font-size:9px; }
-.icon-qris   { background: #e31e24; color: #fff; font-family:'Rajdhani',sans-serif; }
-.icon-indomaret { background: #e91e1e; color: #fff; font-family:'Rajdhani',sans-serif; font-size:9px; }
+.icon-gopay  { background: #00aed9; color: #fff; font-family: sans-serif; font-size:11px; }
+.icon-ovo    { background: #4c3496; color: #fff; font-family: sans-serif; }
+.icon-dana   { background: #108fe4; color: #fff; font-family: sans-serif; }
+.icon-bca    { background: #005baa; color: #fff; font-family: sans-serif; }
+.icon-bni    { background: #f77f00; color: #fff; font-family: sans-serif; }
+.icon-mandiri{ background: #003399; color: #ffd700; font-family: sans-serif; font-size:9px; }
+.icon-qris   { background: #e31e24; color: #fff; font-family: sans-serif; }
+.icon-indomaret { background: #e91e1e; color: #fff; font-family: sans-serif; font-size:9px; }
 
 .method-name {
   flex: 1;
@@ -389,7 +389,7 @@ body {
 }
 .pay-total-label { font-size: 14px; color: var(--text-2); font-weight: 600; }
 .pay-total-amount {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-size: 26px;
   font-weight: 700;
   color: var(--text-1);
@@ -401,7 +401,7 @@ body {
   background: linear-gradient(135deg, #e8a020 0%, #c07b0e 100%);
   border: none;
   border-radius: 12px;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #fff;
@@ -466,7 +466,7 @@ body {
 }
 .modal-icon svg { width: 36px; height: 36px; }
 .modal h2 {
-  font-family: 'Rajdhani',sans-serif;
+  font-family: sans-serif;
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -479,7 +479,7 @@ body {
   border-radius: 10px;
   background: var(--accent);
   border: none;
-  font-family: 'Rajdhani',sans-serif;
+  font-family: sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #fff;
@@ -489,7 +489,7 @@ body {
 
 /* ========== HOMEPAGE STYLES ========== */
 body {
-  font-family: 'Barlow', 'Nunito', sans-serif;
+  font-family: sans-serif;
   background: var(--bg-deep);
   color: var(--text-main-hz);
   font-size: 14px;
@@ -547,7 +547,7 @@ body {
   gap: 32px;
 }
 .logo {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: sans-serif;
   font-size: 22px;
   font-weight: 800;
   color: var(--accent-hz);
@@ -632,7 +632,7 @@ body {
   margin-bottom: 8px;
 }
 .hero-text h1 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: sans-serif;
   font-size: 38px;
   font-weight: 800;
   line-height: 1.1;
@@ -1007,6 +1007,240 @@ footer {
 }
 
 .section-gap { margin-bottom: 36px; }
+
+/* ========== REVIEWS PAGE STYLES ========== */
+.reviews-page {
+  padding-bottom: 16px;
+}
+
+.reviews-hero {
+  background: linear-gradient(135deg, #111827 0%, #172236 52%, #1e293b 100%);
+  border: 1px solid var(--border-hz);
+  border-radius: 16px;
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.reviews-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 30%, rgba(245,158,11,.14), transparent 34%);
+  pointer-events: none;
+}
+.reviews-hero > * { position: relative; z-index: 1; }
+.reviews-hero .eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--accent-hz);
+  margin-bottom: 8px;
+}
+.reviews-hero h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  max-width: 640px;
+  margin-bottom: 10px;
+}
+.reviews-hero p {
+  color: var(--text-sub-hz);
+  max-width: 560px;
+}
+.rating-summary {
+  background: rgba(8,13,20,.58);
+  border: 1px solid rgba(245,158,11,.22);
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+}
+.rating-score {
+  display: block;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-hz);
+}
+.rating-stars,
+.review-stars {
+  color: var(--accent-hz);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.rating-stars {
+  font-size: 20px;
+  margin: 10px 0 8px;
+}
+.rating-count {
+  font-size: 12px;
+  color: var(--text-sub-hz);
+}
+
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.review-stat {
+  background: var(--bg-card-hz);
+  border: 1px solid var(--border-hz);
+  border-radius: 10px;
+  padding: 18px;
+}
+.review-stat strong {
+  display: block;
+  font-size: 22px;
+  color: var(--text-main-hz);
+  margin-bottom: 4px;
+}
+.review-stat span {
+  color: var(--text-sub-hz);
+  font-size: 13px;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+.reviews-list {
+  display: grid;
+  gap: 14px;
+}
+.review-card,
+.review-form-card {
+  background: var(--bg-card-hz);
+  border: 1px solid var(--border-hz);
+  border-radius: 12px;
+}
+.review-card {
+  padding: 18px;
+}
+.review-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.review-card h3 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.review-card span {
+  color: var(--text-muted-hz);
+  font-size: 12px;
+}
+.review-card p {
+  color: var(--text-sub-hz);
+  line-height: 1.7;
+}
+.review-stars {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.review-form-card {
+  padding: 20px;
+  position: sticky;
+  top: 78px;
+}
+.review-form-card h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.review-form-card p {
+  color: var(--text-sub-hz);
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.review-form-card label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub-hz);
+  margin: 12px 0 6px;
+}
+.review-form-card input,
+.review-form-card select,
+.review-form-card textarea {
+  width: 100%;
+  background: #101827;
+  border: 1px solid var(--border-hz);
+  border-radius: 8px;
+  color: var(--text-main-hz);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s;
+}
+.review-form-card textarea { resize: vertical; min-height: 112px; }
+.review-form-card input:focus,
+.review-form-card select:focus,
+.review-form-card textarea:focus {
+  border-color: var(--accent-hz);
+}
+.review-submit {
+  border: none;
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+.review-message {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.review-message.success { color: var(--success); }
+.review-message.error { color: var(--danger); }
+
+@media (max-width: 900px) {
+  .reviews-hero,
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+  .rating-summary {
+    text-align: left;
+  }
+  .review-form-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-inner {
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .nav-links {
+    flex: 0 0 100%;
+    overflow-x: auto;
+  }
+  .reviews-hero {
+    padding: 24px 18px;
+  }
+  .reviews-hero h1 {
+    font-size: 28px;
+  }
+  .review-stats {
+    grid-template-columns: 1fr;
+  }
+  .review-card-head {
+    flex-direction: column;
+  }
+}
 
 /* ========== FORMTOPUP PAGE STYLES ========== */
 .main-container {
@@ -1438,7 +1672,7 @@ footer {
 
 /* ========== STATUS & ADMIN PAGES ========== */
 .page-title {
-  font-family: 'Rajdhani', 'Nunito', sans-serif;
+  font-family: sans-serif;
   font-size: 30px;
   font-weight: 700;
   color: var(--text-1);
@@ -1470,7 +1704,7 @@ footer {
 }
 .order-card-big { box-shadow: 0 0 50px rgba(232,160,32,.07); }
 .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
-.order-id { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 18px; color: var(--text-1); letter-spacing: .5px; }
+.order-id { font-family: sans-serif; font-weight: 700; font-size: 18px; color: var(--text-1); letter-spacing: .5px; }
 .order-game { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 
 .status-badge {
@@ -1506,7 +1740,7 @@ footer {
 /* admin stats */
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
 .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-.stat-num { font-family: 'Rajdhani', sans-serif; font-size: 30px; font-weight: 700; color: var(--text-1); line-height: 1; }
+.stat-num { font-family: sans-serif; font-size: 30px; font-weight: 700; color: var(--text-1); line-height: 1; }
 .stat-label { color: var(--text-2); font-size: 12px; margin-top: 8px; }
 
 .admin-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -1519,7 +1753,7 @@ footer {
 }
 .ao-main { flex: 1; min-width: 260px; }
 .ao-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-.ao-id { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; color: var(--text-1); letter-spacing: .5px; }
+.ao-id { font-family: sans-serif; font-weight: 700; font-size: 16px; color: var(--text-1); letter-spacing: .5px; }
 .ao-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
 .ao-grid div { display: flex; flex-direction: column; gap: 3px; }
 .ao-grid span { color: var(--text-3); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
