@@ -10,9 +10,9 @@
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <a class="navbar-logo" href="homepage.html">TopUp<span>Zone</span></a>
+  <a class="navbar-logo" href="index.html">TopUp<span>Zone</span></a>
   <div class="navbar-right">
-    <a class="navbar-link" href="homepage.html">Game</a>
+    <a class="navbar-link" href="index.html">Game</a>
     <a class="navbar-link" href="status.html">Cek Pesanan</a>
     <a class="navbar-link" href="ulasan.html">Ulasan</a>
     <a class="navbar-link" href="admin.html">Admin</a>
@@ -95,7 +95,7 @@ function render() {
   }
 
   if (!orders.length) {
-    area.innerHTML = `<div class="empty-box">Belum ada pesanan. <a href="homepage.html" style="color:var(--accent-hz)">Mulai top up sekarang →</a></div>`;
+    area.innerHTML = `<div class="empty-box">Belum ada pesanan. <a href="index.html" style="color:var(--accent-hz)">Mulai top up sekarang →</a></div>`;
     return;
   }
   area.innerHTML = `<div class="section-title-row">Riwayat Pesanan (${orders.length})</div>` +
